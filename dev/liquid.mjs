@@ -8,7 +8,7 @@ const attrs = (o) => Object.entries(o).filter(([, v]) => v !== null && v !== und
 export const money = (p) => (p === undefined || p === null ? '' : `£${(p / 100).toFixed(2)}`)
 export const SCHEMA = Object.fromEntries(json('config/settings_schema.json').flatMap((g) => g.settings ?? []).filter((s) => s.id).map((s) => [s.id, s.default ?? null]))
 
-export function engine(words) {
+export function engine(words, from = () => '') {
   const L = new Liquid({ root: [new URL('snippets/', ROOT).pathname.replace(/^\/(\w:)/, '$1')], extname: '.liquid', jsTruthy: false, strictFilters: true, cache: true, ownPropertyOnly: false })
   const split = (s) => s.match(/(?:[^,"']|"[^"]*"|'[^']*')+/g)?.map((x) => x.trim()).filter(Boolean) ?? []
   const block = (name, render) => L.registerTag(name, { parse(t, rest) { this.args = split(t.args); this.raw = t.args; this.tpl = []; const s = this.liquid.parser.parseStream(rest).on(`tag:end${name}`, () => s.stop()).on('template', (x) => this.tpl.push(x)).on('end', () => { throw new Error(`${name} not closed`) }); s.start() }, render, ...{} })
@@ -31,7 +31,7 @@ export function engine(words) {
   const src = (i) => (typeof i === 'string' ? i : i?.src ?? i?.featured_image?.src)
   const F = {
     t(key, ...a) { const o = named(a); let s = key.split('.').reduce((x, k) => x?.[k], words); if (s && typeof s === 'object') s = s[o.count === 1 ? 'one' : 'other']; if (s === undefined) throw new Error(`No wording for ${key}`); return s.replace(/{{\s*(\w+)\s*}}/g, (_, k) => o[k] ?? '') },
-    money, handle, handleize: handle, asset_url: (f) => `/assets/${f}`, stylesheet_tag: (u) => `<link rel="stylesheet" href="${u}">`,
+    money, handle, handleize: handle, asset_url: (f) => `${from()}/assets/${f}`, stylesheet_tag: (u) => `<link rel="stylesheet" href="${u}">`,
     image_url(i, ...a) { if (!src(i)) throw new Error('image_url without an image'); return { url: src(i), w: named(a).width, i, toString() { return this.url } } },
     image_tag(u, ...a) { const o = named(a), i = u.i ?? {}, w = u.w ?? i.width, h = o.height ?? (i.height ? Math.round((i.height * (o.width ?? w)) / i.width) : undefined); delete o.widths; return `<img src="${u.url ?? u}"${attrs({ alt: i.alt ?? '', width: w, height: h, ...o })}>` },
     placeholder_svg_tag: (n, c) => `<svg class="${c}" viewBox="0 0 100 100"><path d="M30 20h40l4 62H26z"/></svg>`, payment_type_svg_tag: () => '', payment_button: () => '', structured_data: (p) => JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: p.title }), time_tag: (d) => `<time>${d}</time>`, format_code: (c) => c.match(/.{1,4}/g).join(' '), font_face: () => '', font_modify: (f) => f,

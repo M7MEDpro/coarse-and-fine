@@ -47,7 +47,7 @@ function monthly(e) {
 async function lay(canvas) {
   if (canvas.laid) return; canvas.laid = true
   try {
-    const [{ Grind }, beans] = await Promise.all([import(canvas.dataset.script), new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = canvas.dataset.beans })])
+    const [{ Grind }, beans] = await Promise.all([import(canvas.dataset.script), new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.crossOrigin = 'anonymous'; i.src = canvas.dataset.beans })])
     const bed = Grind(canvas, { beans }); if (!bed) return
     canvas.bed = bed; bed.at(0, 0, 1); canvas.classList.add('is-laid'); beds.add(bed); new ResizeObserver(() => bed.size()).observe(canvas)
     if (calm.matches) bed.at(mine.size, mine.size, 1); else setTimeout(() => bed.go(mine.size, 1300), 450)
@@ -141,7 +141,7 @@ addEventListener('pageshow', (e) => { if (e.persisted) { for (const x of $$('[st
 
 function start(root) {
   show(root); $$('[data-bed]', root).forEach(lay)
-  for (const e of $$('[data-related]', root)) if (!e.children.length) new IntersectionObserver(async ([i], o) => { if (!i.isIntersecting) return; o.disconnect(); try { const h = new DOMParser().parseFromString(await (await fetch(e.dataset.url)).text(), 'text/html'), f = $('[data-related]', h); if (f) { e.replaceChildren(...f.childNodes); show(e) } } catch { /* nothing to suggest */ } }, { rootMargin: '500px' }).observe(e)
+  for (const e of $$('[data-related]', root)) if (!e.children.length) new IntersectionObserver(async ([i], o) => { if (!i.isIntersecting) return; o.disconnect(); try { const h = new DOMParser().parseFromString(await (await fetch(e.dataset.url)).text(), 'text/html'), f = $('[data-related]', h); if (f) { e.replaceChildren(...f.childNodes); show(e) } } catch { /* nothing to suggest */ } e.hidden = !$('.card', e) }, { rootMargin: '500px' }).observe(e)
 }
 start(document)
 document.addEventListener('shopify:section:load', (e) => start(e.target))

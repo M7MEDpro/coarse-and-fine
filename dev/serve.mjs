@@ -12,8 +12,9 @@ const variantOf = (id) => { for (const p of products) { const v = p.variants.fin
 const schemas = {}, schemaOf = (type) => (schemas[type] ??= JSON.parse(file(`sections/${type}.liquid`).match(/{% schema %}([\s\S]*){% endschema %}/)[1]))
 const settle = (defs = [], given = {}) => Object.fromEntries(defs.filter((d) => d.id).map((d) => { const v = given[d.id] ?? d.default ?? null; return [d.id, { collection: () => collections[v], product: () => products.find((p) => p.handle === v), image_picker: () => image(v), link_list: () => menus[v], url: () => link(v) || null }[d.type]?.() ?? (d.type in { collection: 1, product: 1, image_picker: 1, link_list: 1 } ? null : d.type === 'url' ? link(v) || null : v)] }))
 
-export function createShop({ settings: changed = {} } = {}) {
-  const carts = new Map(), L = engine(json('locales/en.default.json')), settings = { ...SCHEMA, ...changed }
+// cdn: hand out the theme's files from another address, the way Shopify does
+export function createShop({ settings: changed = {}, cdn = false, alone = false } = {}) {
+  const carts = new Map(), L = engine(json('locales/en.default.json'), () => (cdn ? `//127.0.0.1:${server.address().port}` : '')), settings = { ...SCHEMA, ...changed }
   const cartFor = (lines) => {
     const items = lines.map((l) => { const [product, variant] = variantOf(l.id), a = variant.selling_plan_allocations.find((x) => x.selling_plan.id === l.plan), price = a?.price ?? variant.price; return { key: l.key, quantity: l.quantity, product, variant, title: product.title, url: `${product.url}?variant=${variant.id}`, image: product.featured_image, properties: Object.entries(l.properties), selling_plan_allocation: a ?? null, final_line_price: price * l.quantity } })
     return { items, item_count: items.reduce((n, i) => n + i.quantity, 0), total_price: items.reduce((n, i) => n + i.final_line_price, 0), cart_level_discount_applications: [], note: '' }
@@ -33,7 +34,7 @@ export function createShop({ settings: changed = {} } = {}) {
     else if (a === 'cart') t = 'cart'
     else if (a === 'search') { t = 'search'; const terms = q.get('q') ?? '', hit = terms ? products.filter((p) => terms.toLowerCase().split(/\s+/).every((w) => JSON.stringify([p.title, p.content, p.tags, p.metafields]).toLowerCase().includes(w))) : []; g.search = { performed: q.has('q'), terms, results: hit, results_count: hit.length } }
     else if (a === 'password') t = 'password'
-    else if (a === 'recommendations') { t = 'product'; g.product = products.find((p) => p.id === Number(q.get('product_id'))); const list = products.filter((p) => p !== g.product && p.tags.some((x) => g.product.tags.includes(x))).slice(0, Number(q.get('limit') ?? 4)); g.recommendations = { performed: true, products: list, products_count: list.length } }
+    else if (a === 'recommendations') { t = 'product'; g.product = products.find((p) => p.id === Number(q.get('product_id'))); const list = alone ? [] : products.filter((p) => p !== g.product && p.tags.some((x) => g.product.tags.includes(x))).slice(0, Number(q.get('limit') ?? 4)); g.recommendations = { performed: true, products: list, products_count: list.length } }
     if (t === '404') status = 404
     g.template = { name: t.split('.')[0], suffix: t.split('.')[1] ?? null }; g.request.page_type = g.template.name
     const tpl = json(`templates/${t}.json`)
@@ -55,7 +56,7 @@ export function createShop({ settings: changed = {} } = {}) {
     try {
       if (u.pathname === '/favicon.ico') return send(204, '')
       const at = u.pathname.match(/^\/(assets|images)\/([\w.-]+)$/)
-      if (at) return send(200, await readFile(new URL((at[1] === 'images' ? 'dev/images/' : 'assets/') + at[2], ROOT)), TYPES[at[2].split('.').pop()])
+      if (at) return send(200, await readFile(new URL((at[1] === 'images' ? 'dev/images/' : 'assets/') + at[2], ROOT)), TYPES[at[2].split('.').pop()], { 'access-control-allow-origin': '*' })
       let id = req.headers.cookie?.match(/cart=(\w+)/)?.[1]; const set = id ? {} : { 'set-cookie': `cart=${(id = Math.random().toString(36).slice(2))}; Path=/` }
       if (!carts.has(id)) carts.set(id, []); const lines = carts.get(id)
       if (req.method === 'POST') {
