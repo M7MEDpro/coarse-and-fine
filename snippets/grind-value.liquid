@@ -1,0 +1,9 @@
+{%- doc -%}
+  The words written on the order for a brewer, such as "Pour-over, medium"
+  @param {number} i - Which brewer, 1 to 7
+{%- enddoc -%}
+{%- assign name_key = 'brewer_' | append: i | append: '_name' -%}
+{%- assign size_key = 'brewer_' | append: i | append: '_size' -%}
+{%- assign grind_key = 'grind.size_' | append: settings[size_key] -%}
+{%- assign grind = grind_key | t -%}
+{%- if settings[size_key] == 0 or settings[name_key] == blank -%}{{ grind }}{%- else -%}{{ settings[name_key] }}, {{ grind | downcase }}{%- endif -%}

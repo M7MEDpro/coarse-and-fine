@@ -1,0 +1,49 @@
+{%- assign grind_name = 'grind.label' | t -%}
+<section class="hero" data-hero>
+  <h1>{{ section.settings.heading }}</h1>
+  <div class="hero-bed">{% render 'bed' %}</div>
+  <fieldset class="brewers hero-brewers" data-brewers>
+    <legend class="hide">{{ section.settings.heading | strip_html }}</legend>
+    {%- render 'brewer-choice', name: 'hero-brewer' -%}
+  </fieldset>
+  <div class="hero-say" aria-live="polite"><b data-say></b><p>{{ section.settings.text }}</p></div>
+  <div class="picks">
+    {%- for block in section.blocks -%}
+      {%- assign product = block.settings.product -%}
+      {%- assign variant = product.selected_or_first_available_variant -%}
+      <div class="pick" data-pick="{{ block.settings.brewer }}"{% if block.settings.brewer != settings.first_brewer %} hidden{% endif %} {{ block.shopify_attributes }}>
+        <a href="{{ product.url | default: '#' }}" class="pick-bag">
+          {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 770 | image_tag: loading: 'eager', widths: '330, 500, 770', sizes: '(min-width: 900px) 25vw, 52vw' }}
+          {%- else -%}{{ 'product-1' | placeholder_svg_tag: 'placeholder' }}{%- endif -%}
+        </a>
+        {%- if product != blank and product.available -%}
+          {%- form 'product', product, id: null, class: 'pick-form', data-add: '' -%}
+            <input type="hidden" name="id" value="{{ variant.id }}">
+            {%- capture grind -%}{% render 'grind-value', i: block.settings.brewer %}{%- endcapture -%}
+            <input type="hidden" name="properties[{{ grind_name }}]" value="{{ grind | strip | escape }}">
+            <button class="button wide"><span>{{ 'product.add' | t }}</span><span class="price">{{ variant.price | money }}</span></button>
+          {%- endform -%}
+          <p class="quiet">{{ product.title }}, {{ variant.title }}</p>
+        {%- elsif product != blank -%}<p class="quiet">{{ 'product.sold_out' | t }}</p>{%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Choose your grind",
+  "tag": "section",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "How do you make your coffee?" },
+    { "type": "inline_richtext", "id": "text", "label": "Text under the grind", "default": "We grind it on the day we post it." }
+  ],
+  "blocks": [
+    { "type": "pick", "name": "Coffee for a brewer", "settings": [
+      { "type": "range", "id": "brewer", "label": "Brewer", "min": 1, "max": 7, "step": 1, "default": 4, "info": "The number of the brewer in Theme settings." },
+      { "type": "product", "id": "product", "label": "Coffee" }
+    ] }
+  ],
+  "max_blocks": 7,
+  "presets": [{ "name": "Choose your grind" }]
+}
+{% endschema %}

@@ -1,0 +1,31 @@
+{%- doc -%}
+  @param {product} product - What to show
+  @param {boolean} [eager] - True for the first ones on the page
+{%- enddoc -%}
+{%- assign variant = product.selected_or_first_available_variant -%}
+{%- assign amount = product.price | money -%}
+{%- capture grind -%}{% render 'grind-value', i: settings.first_brewer %}{%- endcapture -%}
+{%- assign taste = product.metafields.coffee.taste.value -%}
+<article class="card" data-goes="{% for tag in product.tags %}{{ tag | handle }} {% endfor %}">
+  <a href="{{ product.url }}" class="card-link">
+    <span class="card-bag">
+      {%- if product.featured_image -%}
+        {%- assign load = 'lazy' -%}{%- if eager -%}{%- assign load = 'eager' -%}{%- endif -%}
+        {{ product.featured_image | image_url: width: 770 | image_tag: loading: load, widths: '260, 390, 520, 770', sizes: '(min-width: 1100px) 260px, (min-width: 700px) 30vw, 44vw', alt: product.featured_image.alt }}
+      {%- else -%}{{ 'product-1' | placeholder_svg_tag: 'placeholder' }}{%- endif -%}
+    </span>
+    <h3>{{ product.title }}</h3>
+    {% if taste != blank %}<p>{{ taste }}</p>{% endif %}
+  </a>
+  <div class="card-foot">
+    <span class="price">{% if product.available %}{% if product.price_varies %}{{ 'product.from' | t: price: amount }}{% else %}{{ amount }}{% endif %}{% else %}{{ 'product.sold_out' | t }}{% endif %}</span>
+    {%- if product.available and product.requires_selling_plan == false -%}
+      {%- form 'product', product, id: null, class: 'quick', data-add: '' -%}
+        <input type="hidden" name="id" value="{{ variant.id }}">
+        {%- if product.type == settings.coffee_type -%}<input type="hidden" name="properties[{{ 'grind.label' | t }}]" value="{{ grind | strip | escape }}" data-grind-value>{%- endif -%}
+        <button aria-label="{{ 'product.quick_add' | t: title: product.title | escape }}">{% render 'icon', name: 'plus' %}</button>
+      {%- endform -%}
+    {%- endif -%}
+  </div>
+  {% if product.type == settings.coffee_type %}<p class="goes" data-goes-note hidden></p>{% endif %}
+</article>

@@ -1,0 +1,23 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "note": {
+      "type": "announcement",
+      "settings": {
+        "text": "Roasted on Mondays and Thursdays, posted the same day"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "main-menu",
+        "logo_width": 150
+      }
+    }
+  },
+  "order": [
+    "note",
+    "header"
+  ]
+}

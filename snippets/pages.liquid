@@ -1,0 +1,10 @@
+{%- doc -%}
+  @param {object} paginate - From the paginate tag
+{%- enddoc -%}
+{%- if paginate.pages > 1 -%}
+  <nav class="pages" aria-label="{{ 'general.pages' | t }}">
+    {%- for part in paginate.parts -%}
+      {%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>{%- else -%}<span{% if part.title == paginate.current_page %} aria-current="page"{% endif %}>{{ part.title }}</span>{%- endif -%}
+    {%- endfor -%}
+  </nav>
+{%- endif -%}

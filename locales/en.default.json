@@ -1,0 +1,130 @@
+{
+  "general": {
+    "skip": "Skip to the coffee",
+    "page": "page {{ page }}",
+    "pages": "Pages",
+    "close": "Close",
+    "less": "One fewer: {{ what }}",
+    "more": "One more: {{ what }}"
+  },
+  "header": {
+    "menu": "Menu",
+    "main": "Main menu",
+    "search": "Search",
+    "account": "Your account"
+  },
+  "footer": {
+    "email": "Your email",
+    "join": "Join",
+    "joined": "Thank you. You are on the list.",
+    "wrong_email": "That email address does not look right."
+  },
+  "grind": {
+    "label": "Ground for",
+    "question": "How do you make your coffee?",
+    "change": "Change how we grind for you",
+    "remembered": "We remember this, so you only choose once.",
+    "done": "Done",
+    "like": "like {{ feel }}",
+    "size_0": "Whole beans",
+    "size_1": "Coarse",
+    "size_2": "Medium coarse",
+    "size_3": "Medium",
+    "size_4": "Medium fine",
+    "size_5": "Fairly fine",
+    "size_6": "Fine"
+  },
+  "recipe": {
+    "cups": "Cups",
+    "coffee": "Coffee",
+    "water": "Water",
+    "heat": "Temperature",
+    "time": "Time"
+  },
+  "monthly": {
+    "cups": "cups a day",
+    "month": "a month",
+    "bag": "1 bag",
+    "bags": "{{ count }} bags"
+  },
+  "product": {
+    "add": "Add to basket",
+    "quick_add": "Add {{ title }} to the basket",
+    "sold_out": "Sold out",
+    "from": "From {{ price }}",
+    "pictures": "Pictures",
+    "picture": "Picture {{ number }}",
+    "origin": "Grown in",
+    "process": "Process",
+    "roast": "Roast",
+    "roast_1": "Light",
+    "roast_2": "Medium light",
+    "roast_3": "Medium",
+    "roast_4": "Medium dark",
+    "roast_5": "Dark",
+    "often": "How often?",
+    "once": "Just this once",
+    "how_many": "bags",
+    "cups_left": "One bag makes about {{ cups }} cups."
+  },
+  "collection": {
+    "all": "All",
+    "for_brewer": "Coffees for your brewer",
+    "good_in": "Good for: {{ brewer }}",
+    "sort": "Sort by",
+    "show": "Show",
+    "none": "No coffee fits that yet.",
+    "all_link": "See all coffee",
+    "list": "Everything we sell"
+  },
+  "basket": {
+    "title": "Basket",
+    "added": "Added to your basket",
+    "wrong": "That did not work. Please try again.",
+    "ground_for": "{{ title }}, ground for",
+    "quantity": "{{ title }}",
+    "more_for_free": "{{ amount }} more for free delivery",
+    "free": "Delivery is free",
+    "total": "Total",
+    "taxes": "Delivery and tax are worked out at checkout.",
+    "checkout": "Go to checkout",
+    "empty": "Nothing in here yet.",
+    "go_shop": "Choose a coffee",
+    "open_page": "See the whole basket",
+    "note": "Anything we should know?",
+    "update": "Update"
+  },
+  "search": {
+    "title": "What are you looking for?",
+    "hint": "Chocolate, Kenya, decaf",
+    "go": "Search",
+    "found": {
+      "one": "1 result for “{{ terms }}”",
+      "other": "{{ count }} results for “{{ terms }}”"
+    },
+    "none": "Nothing matched. Try a taste, such as chocolate, or a country."
+  },
+  "contact": {
+    "name": "Your name",
+    "email": "Your email",
+    "message": "Your message",
+    "send": "Send",
+    "sent": "Thank you. We will write back.",
+    "wrong": "Please check your email address and message."
+  },
+  "blog": {
+    "none": "Nothing written yet."
+  },
+  "password": {
+    "label": "Password",
+    "enter": "Enter",
+    "wrong": "That is not the password."
+  },
+  "gift": {
+    "title": "A gift card from {{ shop }}",
+    "use": "Type this code at checkout",
+    "over": "This gift card can no longer be used.",
+    "until": "Good until {{ date }}",
+    "shop": "Choose a coffee"
+  }
+}

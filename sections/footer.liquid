@@ -1,0 +1,42 @@
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-word">{% render 'grains' %}<p>{{ section.settings.text }}</p></div>
+    {%- for block in section.blocks -%}
+      <div {{ block.shopify_attributes }}>
+        {%- case block.type -%}
+          {%- when 'menu' -%}<h2>{{ block.settings.title }}</h2><ul>{%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}</ul>
+          {%- when 'newsletter' -%}
+            <h2>{{ block.settings.title }}</h2><p>{{ block.settings.text }}</p>
+            {%- form 'customer', class: 'join' -%}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              {%- if form.posted_successfully? -%}<p role="status"><b>{{ 'footer.joined' | t }}</b></p>
+              {%- else -%}
+                <label class="hide" for="join-{{ section.id }}">{{ 'footer.email' | t }}</label>
+                <input id="join-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" required placeholder="{{ 'footer.email' | t }}">
+                <button>{{ 'footer.join' | t }}</button>
+                {%- if form.errors -%}<p role="alert">{{ 'footer.wrong_email' | t }}</p>{%- endif -%}
+              {%- endif -%}
+            {%- endform -%}
+        {%- endcase -%}
+      </div>
+    {%- endfor -%}
+  </div>
+  <div class="footer-end">
+    <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
+    {%- for policy in shop.policies -%}<a href="{{ policy.url }}">{{ policy.title }}</a>{%- endfor -%}
+    {%- if settings.instagram != blank -%}<a href="{{ settings.instagram }}">Instagram</a>{%- endif -%}
+    {%- if settings.youtube != blank -%}<a href="{{ settings.youtube }}">YouTube</a>{%- endif -%}
+    {%- if settings.tiktok != blank -%}<a href="{{ settings.tiktok }}">TikTok</a>{%- endif -%}
+    <span class="pay">{%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag }}{%- endfor -%}</span>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [{ "type": "inline_richtext", "id": "text", "label": "Text", "default": "Coffee, ground for the way you make it." }],
+  "blocks": [
+    { "type": "menu", "name": "Menu", "settings": [{ "type": "text", "id": "title", "label": "Title", "default": "Shop" }, { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }] },
+    { "type": "newsletter", "name": "Newsletter", "limit": 1, "settings": [{ "type": "text", "id": "title", "label": "Title", "default": "New coffees by email" }, { "type": "text", "id": "text", "label": "Text", "default": "One email when a new coffee comes in." }] }
+  ]
+}
+{% endschema %}

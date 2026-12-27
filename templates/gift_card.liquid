@@ -1,0 +1,12 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ 'gift.title' | t: shop: shop.name }}</title>{% render 'variables' %}{{ 'base.css' | asset_url | stylesheet_tag }}</head>
+  <body><main class="gift">
+    <a class="logo" href="{{ shop.url }}">{% render 'grains' %}<span>{{ shop.name }}</span></a>
+    <h1>{{ gift_card.balance | money }}</h1>
+    {%- if gift_card.enabled == false or gift_card.expired -%}<p>{{ 'gift.over' | t }}</p>
+    {%- else -%}<p>{{ 'gift.use' | t }}</p><p class="gift-code">{{ gift_card.code | format_code }}</p>{%- if gift_card.expires_on -%}{%- assign last_day = gift_card.expires_on | date: '%d %B %Y' -%}<p class="quiet">{{ 'gift.until' | t: date: last_day }}</p>{%- endif -%}{%- endif -%}
+    <a class="button" href="{{ shop.url }}">{{ 'gift.shop' | t }}</a>
+  </main></body>
+</html>

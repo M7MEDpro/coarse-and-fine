@@ -1,0 +1,83 @@
+{
+  "sections": {
+    "main": {
+      "type": "brew",
+      "blocks": {
+        "b0": {
+          "type": "picture",
+          "settings": {
+            "brewer": 1,
+            "image": "shopify://shop_images/espresso.jpg"
+          }
+        },
+        "b1": {
+          "type": "picture",
+          "settings": {
+            "brewer": 2,
+            "image": "shopify://shop_images/moka.jpg"
+          }
+        },
+        "b2": {
+          "type": "picture",
+          "settings": {
+            "brewer": 3,
+            "image": "shopify://shop_images/cup.jpg"
+          }
+        },
+        "b3": {
+          "type": "picture",
+          "settings": {
+            "brewer": 4,
+            "image": "shopify://shop_images/v60.jpg"
+          }
+        },
+        "b4": {
+          "type": "picture",
+          "settings": {
+            "brewer": 5,
+            "image": "shopify://shop_images/roasting.jpg"
+          }
+        },
+        "b5": {
+          "type": "picture",
+          "settings": {
+            "brewer": 6,
+            "image": "shopify://shop_images/press.jpg"
+          }
+        },
+        "b6": {
+          "type": "picture",
+          "settings": {
+            "brewer": 7,
+            "image": "shopify://shop_images/cooling.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ],
+      "settings": {
+        "heading": "One good cup"
+      }
+    },
+    "shelf": {
+      "type": "shelf",
+      "settings": {
+        "heading": "Now the coffee",
+        "collection": "coffee",
+        "limit": 4,
+        "link_text": "See all coffee"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "shelf"
+  ]
+}

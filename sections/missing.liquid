@@ -1,0 +1,4 @@
+<section class="missing"><div class="hero-bed">{% render 'bed' %}</div><div><h1>{{ section.settings.heading }}</h1><p>{{ section.settings.text }}</p><a class="button" href="{{ routes.all_products_collection_url }}">{{ 'collection.all_link' | t }}</a></div></section>
+{% schema %}
+{ "name": "Page not found", "settings": [{ "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "We ground this page a bit too fine" }, { "type": "inline_richtext", "id": "text", "label": "Text", "default": "There is nothing left of it. The coffee is still here." }] }
+{% endschema %}

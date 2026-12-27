@@ -1,0 +1,18 @@
+<section class="band cart-page" data-basket data-section="{{ section.id }}" data-items="{{ cart.item_count }}">
+  <h1>{{ 'basket.title' | t }}</h1>
+  {%- if cart.item_count == 0 -%}
+    <div class="empty">{% render 'grains' %}<p>{{ 'basket.empty' | t }}</p><a class="button" href="{{ routes.all_products_collection_url }}">{{ 'basket.go_shop' | t }}</a></div>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post" class="cart-form">
+      <div>
+        {%- render 'basket-lines' -%}
+        {%- if section.settings.show_note -%}<label class="note"><span>{{ 'basket.note' | t }}</span><textarea name="note" rows="3">{{ cart.note }}</textarea></label>{%- endif -%}
+        <noscript><button class="button" name="update">{{ 'basket.update' | t }}</button></noscript>
+      </div>
+      <div class="cart-sum">{%- render 'basket-sum' -%}</div>
+    </form>
+  {%- endif -%}
+</section>
+{% schema %}
+{ "name": "Basket page", "settings": [{ "type": "checkbox", "id": "show_note", "label": "Let people leave a note", "default": true }] }
+{% endschema %}

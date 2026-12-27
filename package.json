@@ -1,0 +1,16 @@
+{
+  "name": "coarse-and-fine",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev/serve.mjs",
+    "test": "node --test dev/theme.test.mjs",
+    "lint": "node dev/lint.mjs"
+  },
+  "devDependencies": {
+    "@shopify/theme-check-node": "^4.2.0",
+    "axe-core": "^4.14.1",
+    "liquidjs": "^10.31.1",
+    "playwright-core": "^1.66.1"
+  }
+}

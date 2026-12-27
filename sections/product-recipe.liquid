@@ -1,0 +1,9 @@
+{%- if product.type == settings.coffee_type -%}
+<section class="band pale cup-recipe" data-recipe-band>
+  <h2>{{ section.settings.heading }} <span data-recipe-name></span></h2>
+  {%- render 'recipe' -%}
+</section>
+{%- endif -%}
+{% schema %}
+{ "name": "Recipe for one cup", "settings": [{ "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "One good cup:" }], "presets": [{ "name": "Recipe for one cup" }] }
+{% endschema %}

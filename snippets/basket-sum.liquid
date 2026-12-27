@@ -1,0 +1,12 @@
+{%- doc -%} Free delivery, total and checkout {%- enddoc -%}
+{%- if settings.free_from != blank -%}
+  {%- assign free_from = settings.free_from | times: 100 -%}
+  {%- assign left = free_from | minus: cart.total_price -%}
+  {%- assign left_amount = left | money -%}
+  {%- assign part = cart.total_price | times: 100 | divided_by: free_from | at_most: 100 -%}
+  <div class="delivery"><p>{% if left > 0 %}{{ 'basket.more_for_free' | t: amount: left_amount }}{% else %}{{ 'basket.free' | t }}{% endif %}</p><span class="bar"><i style="--part: {{ part }}%"></i></span></div>
+{%- endif -%}
+{%- for discount in cart.cart_level_discount_applications -%}<p class="row"><span>{{ discount.title }}</span><span>-{{ discount.total_allocated_amount | money }}</span></p>{%- endfor -%}
+<p class="row total"><span>{{ 'basket.total' | t }}</span><span class="price">{{ cart.total_price | money }}</span></p>
+<p class="quiet">{{ 'basket.taxes' | t }}</p>
+<button class="button wide" name="checkout">{{ 'basket.checkout' | t }}</button>

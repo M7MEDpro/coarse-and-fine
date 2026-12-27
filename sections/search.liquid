@@ -1,0 +1,23 @@
+{%- paginate search.results by 12 -%}
+<section class="band search">
+  <h1>{% if search.performed %}{{ 'search.found' | t: count: search.results_count, terms: search.terms | escape }}{% else %}{{ 'search.title' | t }}{% endif %}</h1>
+  <form action="{{ routes.search_url }}" role="search" class="search-form">
+    <label class="hide" for="q">{{ 'search.title' | t }}</label>
+    <input id="q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.hint' | t }}"{% unless search.performed %} autofocus{% endunless %}>
+    <button class="button">{{ 'search.go' | t }}</button>
+  </form>
+  {%- if search.performed -%}
+    {%- if search.results_count > 0 -%}
+      <div class="cards">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}{% render 'coffee-card', product: item %}{%- else -%}<article class="card words-card"><a href="{{ item.url }}"><h3>{{ item.title }}</h3><p>{{ item.content | strip_html | truncatewords: 24 }}</p></a></article>{%- endif -%}
+        {%- endfor -%}
+      </div>
+      {% render 'pages', paginate: paginate %}
+    {%- else -%}<div class="empty"><p>{{ 'search.none' | t }}</p><a class="button" href="{{ routes.all_products_collection_url }}">{{ 'collection.all_link' | t }}</a></div>{%- endif -%}
+  {%- endif -%}
+</section>
+{%- endpaginate -%}
+{% schema %}
+{ "name": "Search" }
+{% endschema %}

@@ -1,0 +1,35 @@
+<section class="band dark monthly" data-monthly data-bag="{{ section.settings.bag }}">
+  <div class="monthly-text">
+    <h2>{{ section.settings.heading }}</h2>
+    <p>{{ section.settings.text }}</p>
+    <div class="monthly-cups">
+      {%- assign cups = 'monthly.cups' | t -%}
+      {%- render 'stepper', name: 'cups', value: section.settings.cups, label: cups -%}
+      <span>{{ cups }}</span>
+    </div>
+    {%- if section.settings.link != blank -%}<a class="button" href="{{ section.settings.link }}">{{ section.settings.link_text }}</a>{%- endif -%}
+  </div>
+  <div class="monthly-bags">
+    <p aria-live="polite"><b data-bags></b> <span>{{ 'monthly.month' | t }}</span></p>
+    <div class="bags" data-bag-row aria-hidden="true">
+      {%- for product in section.settings.collection.products limit: 8 -%}
+        {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 300 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Coffee every month",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Never run out on a Tuesday" },
+    { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Tell us how much you drink and we work out how many bags that is." },
+    { "type": "range", "id": "cups", "label": "Cups a day to start with", "min": 1, "max": 8, "step": 1, "default": 2 },
+    { "type": "number", "id": "bag", "label": "Size of a bag, in grams", "default": 250 },
+    { "type": "collection", "id": "collection", "label": "Bags to show" },
+    { "type": "text", "id": "link_text", "label": "Button", "default": "Choose a coffee" },
+    { "type": "url", "id": "link", "label": "Button goes to" }
+  ],
+  "presets": [{ "name": "Coffee every month" }]
+}
+{% endschema %}

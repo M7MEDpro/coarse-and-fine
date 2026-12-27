@@ -1,0 +1,70 @@
+{
+  "sections": {
+    "main": {
+      "type": "product",
+      "blocks": {
+        "b0": {
+          "type": "title"
+        },
+        "b1": {
+          "type": "description"
+        },
+        "b2": {
+          "type": "brewer"
+        },
+        "b3": {
+          "type": "options"
+        },
+        "b4": {
+          "type": "often",
+          "settings": {
+            "text": "Skip a bag or stop whenever you like."
+          }
+        },
+        "b5": {
+          "type": "buy",
+          "settings": {
+            "express": false
+          }
+        },
+        "b6": {
+          "type": "text",
+          "settings": {
+            "text": "Roasted on Mondays and Thursdays, posted the same day."
+          }
+        },
+        "b7": {
+          "type": "facts"
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
+      ],
+      "settings": {}
+    },
+    "recipe": {
+      "type": "product-recipe",
+      "settings": {
+        "heading": "One good cup:"
+      }
+    },
+    "related": {
+      "type": "related",
+      "settings": {
+        "heading": "Others we would try next"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "recipe",
+    "related"
+  ]
+}

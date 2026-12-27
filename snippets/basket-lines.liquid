@@ -1,0 +1,40 @@
+{%- doc -%} What is in the basket, for the drawer and for the basket page {%- enddoc -%}
+{%- assign grind_label = 'grind.label' | t -%}
+<ul class="lines">
+  {%- for item in cart.items -%}
+    <li class="line" data-line="{{ item.key }}">
+      <a href="{{ item.url }}" class="line-bag" tabindex="-1" aria-hidden="true">{% if item.image %}{{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}{% endif %}</a>
+      <div class="line-text">
+        <a href="{{ item.url }}"><b>{{ item.product.title }}</b></a>
+        <span>{% unless item.product.has_only_default_variant %}{{ item.variant.title }}{% endunless %}{% if item.selling_plan_allocation %}{% unless item.product.has_only_default_variant %}, {% endunless %}{{ item.selling_plan_allocation.selling_plan.name | downcase }}{% endif %}</span>
+        {%- for property in item.properties -%}
+          {%- assign first = property.first | slice: 0 -%}
+          {%- if property.last == blank or first == '_' -%}{%- continue -%}{%- endif -%}
+          {%- if property.first == grind_label -%}
+            <label class="line-grind" data-name="{{ property.first | escape }}"><span class="hide">{{ 'basket.ground_for' | t: title: item.product.title }}</span>
+              <select data-regrind>
+                {%- assign known = false -%}
+                {%- capture choices -%}
+                  {%- for i in (1..7) -%}
+                    {%- assign name_key = 'brewer_' | append: i | append: '_name' -%}
+                    {%- if settings[name_key] == blank -%}{%- continue -%}{%- endif -%}
+                    {%- capture value -%}{% render 'grind-value', i: i %}{%- endcapture -%}{%- assign value = value | strip -%}
+                    {%- if value == property.last -%}{%- assign known = true -%}{%- endif -%}
+                    <option value="{{ value | escape }}"{% if value == property.last %} selected{% endif %}>{{ value }}</option>
+                  {%- endfor -%}
+                {%- endcapture -%}
+                {%- unless known -%}<option selected>{{ property.last }}</option>{%- endunless -%}
+                {{ choices }}
+              </select>{% render 'icon', name: 'down' %}
+            </label>
+          {%- else -%}<span>{{ property.first }}: {{ property.last }}</span>{%- endif -%}
+        {%- endfor -%}
+      </div>
+      <div class="line-end">
+        <span class="price">{{ item.final_line_price | money }}</span>
+        {%- assign many = 'basket.quantity' | t: title: item.product.title -%}
+        {%- render 'stepper', name: 'updates[]', value: item.quantity, label: many, least: 0 -%}
+      </div>
+    </li>
+  {%- endfor -%}
+</ul>

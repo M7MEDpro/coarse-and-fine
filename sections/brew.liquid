@@ -1,0 +1,23 @@
+<section class="brew" data-brew>
+  <div class="brew-side">
+    <h1>{{ section.settings.heading }}</h1>
+    <fieldset class="brewers chips" data-brewers><legend class="hide">{{ section.settings.heading | strip_html }}</legend>{%- render 'brewer-choice', name: 'brew-brewer' -%}</fieldset>
+    {%- render 'recipe' -%}
+  </div>
+  <div class="brew-pictures">
+    {%- for block in section.blocks -%}
+      <div class="brew-picture" data-picture="{{ block.settings.brewer }}"{% unless block.settings.brewer == settings.first_brewer %} hidden{% endunless %} {{ block.shopify_attributes }}>
+        {%- if block.settings.image -%}{{ block.settings.image | image_url: width: 1400 | image_tag: widths: '500, 800, 1100, 1400', sizes: '(min-width: 900px) 50vw, 100vw' }}{%- else -%}{{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder' }}{%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "How to brew",
+  "settings": [{ "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "One good cup" }],
+  "blocks": [{ "type": "picture", "name": "Picture for a brewer", "settings": [{ "type": "range", "id": "brewer", "label": "Brewer", "min": 1, "max": 7, "step": 1, "default": 4 }, { "type": "image_picker", "id": "image", "label": "Picture" }] }],
+  "max_blocks": 7,
+  "presets": [{ "name": "How to brew", "blocks": [{ "type": "picture" }] }]
+}
+{% endschema %}

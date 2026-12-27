@@ -1,0 +1,132 @@
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign is_coffee = false
+  if product.type == settings.coffee_type
+    assign is_coffee = true
+  endif
+  assign form_id = 'buy-' | append: section.id
+  assign grind_name = 'grind.label' | t
+  assign ground_name = 'properties[' | append: grind_name | append: ']'
+  assign first_plan = nil
+  if product.requires_selling_plan
+    assign first_plan = variant.selling_plan_allocations.first.selling_plan
+  endif
+-%}
+<section class="product{% if is_coffee %} is-coffee{% endif %}" data-product data-section="{{ section.id }}">
+  <div class="product-view">
+    {%- if is_coffee -%}{% render 'bed' %}{%- endif -%}
+    <div class="product-bag">
+      {%- if product.featured_media -%}
+        {%- assign alt = product.featured_media.alt | default: product.title -%}
+        {{ product.featured_media | image_url: width: 1540 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '400, 600, 770, 1100, 1540', sizes: '(min-width: 900px) 34vw, 62vw', alt: alt, data-main: '' }}
+      {%- else -%}{{ 'product-1' | placeholder_svg_tag: 'placeholder' }}{%- endif -%}
+    </div>
+    {%- if product.media.size > 1 -%}
+      <ul class="thumbs" aria-label="{{ 'product.pictures' | t }}">
+        {%- for media in product.media -%}
+          <li><button data-picture-to="{{ media.preview_image | image_url: width: 1540 }}" data-alt="{{ media.alt | escape }}" aria-label="{{ 'product.picture' | t: number: forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}>{{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}</button></li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+  <div class="product-words">
+    {%- form 'product', product, id: form_id, data-add: '', data-buy: '' -%}<input type="hidden" name="id" value="{{ variant.id }}" data-variant><input type="hidden" name="selling_plan" value="{{ first_plan.id }}" data-plan>{%- endform -%}
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when '@app' -%}{% render block %}
+        {%- when 'title' -%}
+          <div class="product-title" {{ block.shopify_attributes }}>
+            <h1>{{ product.title }}</h1>
+            {%- assign taste = product.metafields.coffee.taste.value -%}{%- if taste != blank -%}<p>{{ taste }}</p>{%- endif -%}
+          </div>
+        {%- when 'description' -%}<div class="rte" {{ block.shopify_attributes }}>{{ product.description }}</div>
+        {%- when 'facts' -%}
+          {%- assign roast = product.metafields.coffee.roast.value -%}{%- assign origin = product.metafields.coffee.origin.value -%}{%- assign process = product.metafields.coffee.process.value -%}
+          {%- if roast != blank or origin != blank or process != blank -%}
+            <dl class="facts" {{ block.shopify_attributes }}>
+              {%- if origin != blank -%}<div><dt>{{ 'product.origin' | t }}</dt><dd>{{ origin }}</dd></div>{%- endif -%}
+              {%- if process != blank -%}<div><dt>{{ 'product.process' | t }}</dt><dd>{{ process }}</dd></div>{%- endif -%}
+              {%- if roast != blank -%}
+                {%- assign roast_key = 'product.roast_' | append: roast -%}
+                <div><dt>{{ 'product.roast' | t }}</dt><dd>{{ roast_key | t }}<span class="roast" aria-hidden="true">{%- for i in (1..5) -%}<i{% if i <= roast %} class="on"{% endif %}></i>{%- endfor -%}</span></dd></div>
+              {%- endif -%}
+            </dl>
+          {%- endif -%}
+        {%- when 'brewer' -%}
+          {%- if is_coffee -%}
+            <fieldset class="ask" data-brewers {{ block.shopify_attributes }}>
+              <legend>{{ 'grind.question' | t }}</legend>
+              <div class="brewers chips">{%- render 'brewer-choice', name: ground_name, form: form_id -%}</div>
+              <p class="say" aria-live="polite"><b data-say></b> <span data-cups-left></span></p>
+            </fieldset>
+          {%- endif -%}
+        {%- when 'options' -%}
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              <fieldset class="ask" data-option="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+                <legend>{{ option.name }}</legend>
+                <div class="chips">
+                  {%- for value in option.values -%}
+                    <label class="chip"><input type="radio" name="option-{{ section.id }}-{{ option.position }}" value="{{ value | escape }}"{% if value.selected %} checked{% endif %}><span>{{ value }}</span></label>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endfor -%}
+          {%- endunless -%}
+        {%- when 'often' -%}
+          {%- if product.selling_plan_groups.size > 0 -%}
+            <fieldset class="ask often" data-often {{ block.shopify_attributes }}>
+              <legend>{{ 'product.often' | t }}</legend>
+              {%- unless product.requires_selling_plan -%}
+                <label class="way"><input type="radio" name="often-{{ section.id }}" value="" checked><span><b>{{ 'product.once' | t }}</b><b class="price" data-once>{{ variant.price | money }}</b></span></label>
+              {%- endunless -%}
+              {%- for group in product.selling_plan_groups -%}
+                {%- assign plan = group.selling_plans.first -%}
+                {%- assign allocation = variant.selling_plan_allocations | where: 'selling_plan_group_id', group.id | first -%}
+                <div class="way-more">
+                  <label class="way"><input type="radio" name="often-{{ section.id }}" value="{{ plan.id }}" data-group="{{ group.id }}"{% if product.requires_selling_plan and forloop.first %} checked{% endif %}>
+                    <span><b>{{ group.name }}</b><b class="price"><s data-was>{% if allocation.compare_at_price > allocation.price %}{{ allocation.compare_at_price | money }}{% endif %}</s> <span data-each>{{ allocation.price | money }}</span></b></span></label>
+                  <div class="way-inside"><div>
+                    {%- for option in group.options -%}
+                      <label><span>{{ option.name }}</span><span class="select"><select data-plans="{{ group.id }}" data-place="{{ forloop.index0 }}">{%- for value in option.values -%}<option>{{ value }}</option>{%- endfor -%}</select>{% render 'icon', name: 'down' %}</span></label>
+                    {%- endfor -%}
+                    <p>{{ block.settings.text }}</p>
+                  </div></div>
+                </div>
+              {%- endfor -%}
+            </fieldset>
+          {%- endif -%}
+        {%- when 'buy' -%}
+          <div class="buy" {{ block.shopify_attributes }}>
+            {%- assign how_many = 'product.how_many' | t -%}
+            {%- render 'stepper', name: 'quantity', value: 1, label: how_many, form: form_id -%}
+            <button class="button wide" form="{{ form_id }}" data-buy-button{% unless variant.available %} disabled{% endunless %}><span data-buy-text>{% if variant.available %}{{ 'product.add' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</span><span class="price" data-price>{{ variant.price | money }}</span></button>
+          </div>
+          {%- if block.settings.express and product.requires_selling_plan == false -%}<div class="express" data-express>{%- form 'product', product, id: null -%}<input type="hidden" name="id" value="{{ variant.id }}" data-variant>{{ form | payment_button }}{%- endform -%}</div>{%- endif -%}
+        {%- when 'text' -%}<p class="quiet" {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+  <script type="application/json" data-variants>
+  { "sold_out": {{ 'product.sold_out' | t | json }}, "add": {{ 'product.add' | t | json }},
+    "plans": [{%- for group in product.selling_plan_groups -%}{%- assign last_group = forloop.last -%}{%- for plan in group.selling_plans -%}{ "id": {{ plan.id }}, "group": {{ group.id | json }}, "options": [{%- for option in plan.options -%}{{ option.value | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}] }{%- unless forloop.last and last_group -%},{%- endunless -%}{%- endfor -%}{%- endfor -%}],
+    "variants": [{%- for v in product.variants -%}{ "id": {{ v.id }}, "available": {{ v.available }}, "options": {{ v.options | json }}, "grams": {{ v.weight | default: 0 }}, "price": {{ v.price | money | json }}, "plans": { {%- for a in v.selling_plan_allocations -%}"{{ a.selling_plan.id }}": [{{ a.price | money | json }}, {% if a.compare_at_price > a.price %}{{ a.compare_at_price | money | json }}{% else %}""{% endif %}]{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} } }{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}] }
+  </script>
+  <script type="application/ld+json">{{ product | structured_data }}</script>
+</section>
+{% schema %}
+{
+  "name": "Product",
+  "blocks": [
+    { "type": "@app" },
+    { "type": "title", "name": "Name and taste", "limit": 1 },
+    { "type": "description", "name": "Description", "limit": 1 },
+    { "type": "facts", "name": "Origin and roast", "limit": 1 },
+    { "type": "brewer", "name": "Brewer", "limit": 1 },
+    { "type": "options", "name": "Sizes and options", "limit": 1 },
+    { "type": "often", "name": "Once or every month", "limit": 1, "settings": [{ "type": "inline_richtext", "id": "text", "label": "Text under a subscription", "default": "Skip a bag or stop whenever you like." }] },
+    { "type": "buy", "name": "Buy button", "limit": 1, "settings": [{ "type": "checkbox", "id": "express", "label": "Show express checkout", "default": false, "info": "Express checkout skips the basket, so it leaves out the grind." }] },
+    { "type": "text", "name": "Text", "settings": [{ "type": "inline_richtext", "id": "text", "label": "Text", "default": "Posted the day it is roasted." }] }
+  ]
+}
+{% endschema %}

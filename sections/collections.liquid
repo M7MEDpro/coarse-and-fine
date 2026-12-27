@@ -1,0 +1,6 @@
+<section class="band"><h1>{{ 'collection.list' | t }}</h1>
+  <div class="posts">{%- for collection in collections -%}<article><a href="{{ collection.url }}">{% if collection.featured_image %}{{ collection.featured_image | image_url: width: 900 | image_tag: loading: 'lazy' }}{% endif %}<h2>{{ collection.title }}</h2></a></article>{%- endfor -%}</div>
+</section>
+{% schema %}
+{ "name": "All collections" }
+{% endschema %}

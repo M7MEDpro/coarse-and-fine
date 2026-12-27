@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "collection",
+      "settings": {
+        "show_brewers": true,
+        "per_page": 12
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

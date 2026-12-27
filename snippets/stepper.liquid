@@ -1,0 +1,13 @@
+{%- doc -%}
+  @param {string} name - Name of the number field
+  @param {number} value - Where it starts
+  @param {string} label - What is being counted
+  @param {number} [least] - Lowest number, 1 if left out
+  @param {string} [form] - Id of the form it belongs to
+{%- enddoc -%}
+{%- assign low = least | default: 1 -%}
+<span class="stepper" data-stepper>
+  <button type="button" data-by="-1" aria-label="{{ 'general.less' | t: what: label | escape }}">{% render 'icon', name: 'minus' %}</button>
+  <input type="number" inputmode="numeric" name="{{ name }}" value="{{ value }}" min="{{ low }}" max="99" aria-label="{{ label | escape }}"{% if form %} form="{{ form }}"{% endif %}>
+  <button type="button" data-by="1" aria-label="{{ 'general.more' | t: what: label | escape }}">{% render 'icon', name: 'plus' %}</button>
+</span>

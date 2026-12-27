@@ -1,0 +1,36 @@
+{%- paginate collection.products by section.settings.per_page -%}
+<section class="band collection">
+  <div class="collection-head"><h1>{{ collection.title }}</h1>{% if collection.description != blank %}<div class="rte">{{ collection.description }}</div>{% endif %}</div>
+  {%- if section.settings.show_brewers -%}
+    <nav class="brewers chips" aria-label="{{ 'collection.for_brewer' | t }}">
+      <a class="brewer" href="{{ collection.url }}"{% if current_tags == blank %} aria-current="true"{% endif %}><span>{{ 'collection.all' | t }}</span></a>
+      {%- for i in (1..7) -%}
+        {%- assign name_key = 'brewer_' | append: i | append: '_name' -%}{%- assign size_key = 'brewer_' | append: i | append: '_size' -%}{%- assign name = settings[name_key] -%}
+        {%- if collection.all_tags contains name -%}<a class="brewer" href="{{ collection.url }}/{{ name | handle }}"{% if current_tags contains name %} aria-current="true"{% endif %}><span>{% render 'dot', size: settings[size_key] %}{{ name }}</span></a>{%- endif -%}
+      {%- endfor -%}
+    </nav>
+  {%- endif -%}
+  <form class="tools" data-submit-on-change>
+    {%- if current_tags == blank -%}
+      {%- for filter in collection.filters -%}
+        {%- if filter.type == 'price_range' -%}{%- continue -%}{%- endif -%}
+        <details class="filter"><summary>{{ filter.label }}{% if filter.active_values.size > 0 %} <i>{{ filter.active_values.size }}</i>{% endif %}{% render 'icon', name: 'down' %}</summary>
+          <div>{%- for value in filter.values -%}<label><input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}> {{ value.label }} <span class="quiet">{{ value.count }}</span></label>{%- endfor -%}</div>
+        </details>
+      {%- endfor -%}
+    {%- endif -%}
+    <label class="sort"><span>{{ 'collection.sort' | t }}</span><span class="select"><select name="sort_by">{%- assign sort = collection.sort_by | default: collection.default_sort_by -%}{%- for option in collection.sort_options -%}<option value="{{ option.value }}"{% if option.value == sort %} selected{% endif %}>{{ option.name }}</option>{%- endfor -%}</select>{% render 'icon', name: 'down' %}</span></label>
+    <noscript><button class="button">{{ 'collection.show' | t }}</button></noscript>
+  </form>
+  {%- if collection.products.size > 0 -%}
+    <div class="cards">{%- for product in collection.products -%}{%- assign eager = false -%}{%- if forloop.index < 5 -%}{%- assign eager = true -%}{%- endif -%}{% render 'coffee-card', product: product, eager: eager %}{%- endfor -%}</div>
+    {% render 'pages', paginate: paginate %}
+  {%- else -%}<div class="empty"><p>{{ 'collection.none' | t }}</p><a class="button" href="{{ collection.url }}">{{ 'collection.all_link' | t }}</a></div>{%- endif -%}
+</section>
+{%- endpaginate -%}
+{% schema %}
+{ "name": "Collection", "settings": [
+  { "type": "checkbox", "id": "show_brewers", "label": "Let people pick by brewer", "default": true, "info": "Tag a coffee with a brewer’s name, such as Moka pot, and it shows up under that brewer." },
+  { "type": "range", "id": "per_page", "label": "Coffees on a page", "min": 8, "max": 24, "step": 4, "default": 12 }
+] }
+{% endschema %}

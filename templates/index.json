@@ -1,0 +1,165 @@
+{
+  "sections": {
+    "hero": {
+      "type": "grind-hero",
+      "blocks": {
+        "b0": {
+          "type": "pick",
+          "settings": {
+            "brewer": 1,
+            "product": "workbench"
+          }
+        },
+        "b1": {
+          "type": "pick",
+          "settings": {
+            "brewer": 2,
+            "product": "cocoa-road"
+          }
+        },
+        "b2": {
+          "type": "pick",
+          "settings": {
+            "brewer": 3,
+            "product": "slow-sunday"
+          }
+        },
+        "b3": {
+          "type": "pick",
+          "settings": {
+            "brewer": 4,
+            "product": "orchard"
+          }
+        },
+        "b4": {
+          "type": "pick",
+          "settings": {
+            "brewer": 5,
+            "product": "big-pot"
+          }
+        },
+        "b5": {
+          "type": "pick",
+          "settings": {
+            "brewer": 6,
+            "product": "driftwood"
+          }
+        },
+        "b6": {
+          "type": "pick",
+          "settings": {
+            "brewer": 7,
+            "product": "hedgerow"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ],
+      "settings": {
+        "heading": "How do you make your coffee?",
+        "text": "We grind it on the day we post it."
+      }
+    },
+    "shelf": {
+      "type": "shelf",
+      "settings": {
+        "heading": "On the shelf this week",
+        "collection": "coffee",
+        "limit": 8,
+        "link_text": "See all coffee"
+      }
+    },
+    "monthly": {
+      "type": "monthly",
+      "settings": {
+        "heading": "Never run out on a Tuesday",
+        "text": "Tell us how much you drink and we work out how many bags that is.",
+        "cups": 2,
+        "bag": 250,
+        "collection": "coffee",
+        "link_text": "Choose a coffee",
+        "link": "shopify://collections/coffee"
+      }
+    },
+    "roastery": {
+      "type": "picture-text",
+      "blocks": {
+        "b0": {
+          "type": "heading",
+          "settings": {
+            "text": "Roasted on Monday, in your kitchen by Wednesday"
+          }
+        },
+        "b1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We roast twice a week in small batches. Each bag is ground after it has cooled, for the one brewer you told us about.</p>"
+          }
+        },
+        "b2": {
+          "type": "link",
+          "settings": {
+            "text": "See the roastery",
+            "link": "shopify://pages/our-roastery"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/roaster.jpg",
+        "flip": false
+      }
+    },
+    "farms": {
+      "type": "picture-text",
+      "blocks": {
+        "b0": {
+          "type": "heading",
+          "settings": {
+            "text": "Eight coffees, and we can tell you who grew each one"
+          }
+        },
+        "b1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We buy from the same farms every harvest. When a coffee runs out, it is gone until the next one.</p>"
+          }
+        },
+        "b2": {
+          "type": "link",
+          "settings": {
+            "text": "How to brew them",
+            "link": "shopify://pages/how-to-brew"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/cherries.jpg",
+        "flip": true
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "shelf",
+    "monthly",
+    "roastery",
+    "farms"
+  ]
+}

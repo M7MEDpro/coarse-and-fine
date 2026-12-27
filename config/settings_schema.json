@@ -1,0 +1,530 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Coarse & Fine",
+    "theme_version": "1.0.0",
+    "theme_author": "M7MEDpro",
+    "theme_documentation_url": "https://github.com/M7MEDpro/coarse-and-fine",
+    "theme_support_url": "https://github.com/M7MEDpro/coarse-and-fine/issues"
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      {
+        "type": "color",
+        "id": "page",
+        "label": "Page",
+        "default": "#C9DDE7"
+      },
+      {
+        "type": "color",
+        "id": "ink",
+        "label": "Text and dark areas",
+        "default": "#2B1208"
+      },
+      {
+        "type": "color",
+        "id": "button",
+        "label": "Buttons",
+        "default": "#C93A2E"
+      },
+      {
+        "type": "color",
+        "id": "button_text",
+        "label": "Text on buttons",
+        "default": "#FFFFFF"
+      }
+    ]
+  },
+  {
+    "name": "Typeface",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "own_type",
+        "label": "Use Gabarito, the typeface that comes with the theme",
+        "default": true
+      },
+      {
+        "type": "font_picker",
+        "id": "type_heading",
+        "label": "Headings",
+        "default": "poppins_n7",
+        "visible_if": "{{ settings.own_type == false }}"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body",
+        "label": "Text",
+        "default": "poppins_n4",
+        "visible_if": "{{ settings.own_type == false }}"
+      }
+    ]
+  },
+  {
+    "name": "Grinding",
+    "settings": [
+      {
+        "type": "text",
+        "id": "coffee_type",
+        "label": "Product type that gets ground",
+        "default": "Coffee",
+        "info": "Products of this type ask how the customer makes coffee. Everything else is sold as it is."
+      },
+      {
+        "type": "range",
+        "id": "first_brewer",
+        "label": "Brewer shown to new visitors",
+        "min": 1,
+        "max": 7,
+        "step": 1,
+        "default": 4
+      }
+    ]
+  },
+  {
+    "name": "Brewer 1",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brewer_1_name",
+        "label": "Name",
+        "default": "Espresso",
+        "info": "Leave empty to hide this brewer."
+      },
+      {
+        "type": "range",
+        "id": "brewer_1_size",
+        "label": "Grind",
+        "min": 0,
+        "max": 6,
+        "step": 1,
+        "default": 6,
+        "info": "0 is whole beans, 1 is the coarsest, 6 is the finest."
+      },
+      {
+        "type": "text",
+        "id": "brewer_1_feel",
+        "label": "Feels like",
+        "default": "icing sugar"
+      },
+      {
+        "type": "number",
+        "id": "brewer_1_dose",
+        "label": "Coffee for one cup, in grams",
+        "default": 18
+      },
+      {
+        "type": "number",
+        "id": "brewer_1_water",
+        "label": "Water for one cup, in grams",
+        "default": 36
+      },
+      {
+        "type": "text",
+        "id": "brewer_1_heat",
+        "label": "Water temperature",
+        "default": "93°C"
+      },
+      {
+        "type": "text",
+        "id": "brewer_1_time",
+        "label": "Time",
+        "default": "28 seconds"
+      },
+      {
+        "type": "textarea",
+        "id": "brewer_1_steps",
+        "label": "Steps, one on each line",
+        "default": "Tamp it level.\nStart the shot and the clock together.\nStop when the cup weighs twice the coffee. Too fast and sour, grind finer. Slow and bitter, go coarser."
+      }
+    ]
+  },
+  {
+    "name": "Brewer 2",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brewer_2_name",
+        "label": "Name",
+        "default": "Moka pot",
+        "info": "Leave empty to hide this brewer."
+      },
+      {
+        "type": "range",
+        "id": "brewer_2_size",
+        "label": "Grind",
+        "min": 0,
+        "max": 6,
+        "step": 1,
+        "default": 5,
+        "info": "0 is whole beans, 1 is the coarsest, 6 is the finest."
+      },
+      {
+        "type": "text",
+        "id": "brewer_2_feel",
+        "label": "Feels like",
+        "default": "table salt"
+      },
+      {
+        "type": "number",
+        "id": "brewer_2_dose",
+        "label": "Coffee for one cup, in grams",
+        "default": 16
+      },
+      {
+        "type": "number",
+        "id": "brewer_2_water",
+        "label": "Water for one cup, in grams",
+        "default": 160
+      },
+      {
+        "type": "text",
+        "id": "brewer_2_heat",
+        "label": "Water temperature",
+        "default": "Hot from the kettle"
+      },
+      {
+        "type": "text",
+        "id": "brewer_2_time",
+        "label": "Time",
+        "default": "4 minutes"
+      },
+      {
+        "type": "textarea",
+        "id": "brewer_2_steps",
+        "label": "Steps, one on each line",
+        "default": "Fill the base with hot water, up to the valve.\nFill the basket and level it. Don’t press it down.\nKeep the heat low, and take it off when it starts to gurgle."
+      }
+    ]
+  },
+  {
+    "name": "Brewer 3",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brewer_3_name",
+        "label": "Name",
+        "default": "AeroPress",
+        "info": "Leave empty to hide this brewer."
+      },
+      {
+        "type": "range",
+        "id": "brewer_3_size",
+        "label": "Grind",
+        "min": 0,
+        "max": 6,
+        "step": 1,
+        "default": 4,
+        "info": "0 is whole beans, 1 is the coarsest, 6 is the finest."
+      },
+      {
+        "type": "text",
+        "id": "brewer_3_feel",
+        "label": "Feels like",
+        "default": "fine sand"
+      },
+      {
+        "type": "number",
+        "id": "brewer_3_dose",
+        "label": "Coffee for one cup, in grams",
+        "default": 15
+      },
+      {
+        "type": "number",
+        "id": "brewer_3_water",
+        "label": "Water for one cup, in grams",
+        "default": 220
+      },
+      {
+        "type": "text",
+        "id": "brewer_3_heat",
+        "label": "Water temperature",
+        "default": "90°C"
+      },
+      {
+        "type": "text",
+        "id": "brewer_3_time",
+        "label": "Time",
+        "default": "2 minutes"
+      },
+      {
+        "type": "textarea",
+        "id": "brewer_3_steps",
+        "label": "Steps, one on each line",
+        "default": "Rinse the paper and stand it on your mug.\nPour in all the water and stir twice.\nWait a minute and a half, then press slowly for thirty seconds."
+      }
+    ]
+  },
+  {
+    "name": "Brewer 4",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brewer_4_name",
+        "label": "Name",
+        "default": "Pour-over",
+        "info": "Leave empty to hide this brewer."
+      },
+      {
+        "type": "range",
+        "id": "brewer_4_size",
+        "label": "Grind",
+        "min": 0,
+        "max": 6,
+        "step": 1,
+        "default": 3,
+        "info": "0 is whole beans, 1 is the coarsest, 6 is the finest."
+      },
+      {
+        "type": "text",
+        "id": "brewer_4_feel",
+        "label": "Feels like",
+        "default": "sea salt"
+      },
+      {
+        "type": "number",
+        "id": "brewer_4_dose",
+        "label": "Coffee for one cup, in grams",
+        "default": 18
+      },
+      {
+        "type": "number",
+        "id": "brewer_4_water",
+        "label": "Water for one cup, in grams",
+        "default": 300
+      },
+      {
+        "type": "text",
+        "id": "brewer_4_heat",
+        "label": "Water temperature",
+        "default": "94°C"
+      },
+      {
+        "type": "text",
+        "id": "brewer_4_time",
+        "label": "Time",
+        "default": "3 minutes"
+      },
+      {
+        "type": "textarea",
+        "id": "brewer_4_steps",
+        "label": "Steps, one on each line",
+        "default": "Rinse the paper. Pour 40 g of water and wait thirty seconds.\nPour the rest in slow circles, in three goes.\nIt should finish at about three minutes."
+      }
+    ]
+  },
+  {
+    "name": "Brewer 5",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brewer_5_name",
+        "label": "Name",
+        "default": "Drip machine",
+        "info": "Leave empty to hide this brewer."
+      },
+      {
+        "type": "range",
+        "id": "brewer_5_size",
+        "label": "Grind",
+        "min": 0,
+        "max": 6,
+        "step": 1,
+        "default": 2,
+        "info": "0 is whole beans, 1 is the coarsest, 6 is the finest."
+      },
+      {
+        "type": "text",
+        "id": "brewer_5_feel",
+        "label": "Feels like",
+        "default": "rough sand"
+      },
+      {
+        "type": "number",
+        "id": "brewer_5_dose",
+        "label": "Coffee for one cup, in grams",
+        "default": 18
+      },
+      {
+        "type": "number",
+        "id": "brewer_5_water",
+        "label": "Water for one cup, in grams",
+        "default": 300
+      },
+      {
+        "type": "text",
+        "id": "brewer_5_heat",
+        "label": "Water temperature",
+        "default": "The machine decides"
+      },
+      {
+        "type": "text",
+        "id": "brewer_5_time",
+        "label": "Time",
+        "default": "5 minutes"
+      },
+      {
+        "type": "textarea",
+        "id": "brewer_5_steps",
+        "label": "Steps, one on each line",
+        "default": "Rinse the paper filter.\nFill the tank with fresh water.\nTake the jug off the hot plate as soon as it is done."
+      }
+    ]
+  },
+  {
+    "name": "Brewer 6",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brewer_6_name",
+        "label": "Name",
+        "default": "French press",
+        "info": "Leave empty to hide this brewer."
+      },
+      {
+        "type": "range",
+        "id": "brewer_6_size",
+        "label": "Grind",
+        "min": 0,
+        "max": 6,
+        "step": 1,
+        "default": 1,
+        "info": "0 is whole beans, 1 is the coarsest, 6 is the finest."
+      },
+      {
+        "type": "text",
+        "id": "brewer_6_feel",
+        "label": "Feels like",
+        "default": "cracked pepper"
+      },
+      {
+        "type": "number",
+        "id": "brewer_6_dose",
+        "label": "Coffee for one cup, in grams",
+        "default": 18
+      },
+      {
+        "type": "number",
+        "id": "brewer_6_water",
+        "label": "Water for one cup, in grams",
+        "default": 300
+      },
+      {
+        "type": "text",
+        "id": "brewer_6_heat",
+        "label": "Water temperature",
+        "default": "95°C"
+      },
+      {
+        "type": "text",
+        "id": "brewer_6_time",
+        "label": "Time",
+        "default": "4 minutes"
+      },
+      {
+        "type": "textarea",
+        "id": "brewer_6_steps",
+        "label": "Steps, one on each line",
+        "default": "Pour in all the water and leave it alone.\nAfter four minutes, stir the top and spoon off the foam.\nPress gently and pour it all out, so it stops brewing."
+      }
+    ]
+  },
+  {
+    "name": "Brewer 7",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brewer_7_name",
+        "label": "Name",
+        "default": "I grind my own",
+        "info": "Leave empty to hide this brewer."
+      },
+      {
+        "type": "range",
+        "id": "brewer_7_size",
+        "label": "Grind",
+        "min": 0,
+        "max": 6,
+        "step": 1,
+        "default": 0,
+        "info": "0 is whole beans, 1 is the coarsest, 6 is the finest."
+      },
+      {
+        "type": "text",
+        "id": "brewer_7_feel",
+        "label": "Feels like"
+      },
+      {
+        "type": "number",
+        "id": "brewer_7_dose",
+        "label": "Coffee for one cup, in grams",
+        "default": 18
+      },
+      {
+        "type": "number",
+        "id": "brewer_7_water",
+        "label": "Water for one cup, in grams",
+        "default": 300
+      },
+      {
+        "type": "text",
+        "id": "brewer_7_heat",
+        "label": "Water temperature"
+      },
+      {
+        "type": "text",
+        "id": "brewer_7_time",
+        "label": "Time"
+      },
+      {
+        "type": "textarea",
+        "id": "brewer_7_steps",
+        "label": "Steps, one on each line"
+      }
+    ]
+  },
+  {
+    "name": "Basket",
+    "settings": [
+      {
+        "type": "number",
+        "id": "free_from",
+        "label": "Free delivery from",
+        "default": 25,
+        "info": "In your store’s currency. Leave empty to hide it. Set the real rate under Settings, Shipping and delivery."
+      }
+    ]
+  },
+  {
+    "name": "Social links",
+    "settings": [
+      {
+        "type": "url",
+        "id": "instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "youtube",
+        "label": "YouTube"
+      },
+      {
+        "type": "url",
+        "id": "tiktok",
+        "label": "TikTok"
+      }
+    ]
+  },
+  {
+    "name": "Browser tab",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Icon",
+        "info": "Square, 96 pixels or more"
+      }
+    ]
+  }
+]

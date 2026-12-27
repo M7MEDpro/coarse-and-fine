@@ -1,0 +1,70 @@
+{
+  "sections": {
+    "main": {
+      "type": "page"
+    },
+    "a": {
+      "type": "picture-text",
+      "blocks": {
+        "b0": {
+          "type": "heading",
+          "settings": {
+            "text": "Small batches, twice a week"
+          }
+        },
+        "b1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Twelve kilos at a time, on Mondays and Thursdays. We stop each roast by smell and by sound, then cool it in under four minutes.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/cooling.jpg",
+        "flip": false
+      }
+    },
+    "b": {
+      "type": "picture-text",
+      "blocks": {
+        "b0": {
+          "type": "heading",
+          "settings": {
+            "text": "We taste every batch before it leaves"
+          }
+        },
+        "b1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>If it does not taste the way the bag says, it does not go in the bag.</p>"
+          }
+        },
+        "b2": {
+          "type": "link",
+          "settings": {
+            "text": "Choose a coffee",
+            "link": "shopify://collections/coffee"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/tasting.jpg",
+        "flip": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "a",
+    "b"
+  ]
+}

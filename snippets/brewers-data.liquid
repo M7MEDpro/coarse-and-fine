@@ -1,0 +1,22 @@
+{%- doc -%} The brewers from the theme settings, for the scripts {%- enddoc -%}
+<script type="application/json" id="brewers">
+{
+  "first": {{ settings.first_brewer }},
+  "list": [
+    {%- assign started = false -%}
+    {%- for i in (1..7) -%}
+      {%- assign key = 'brewer_' | append: i | append: '_' -%}
+      {%- assign name_key = key | append: 'name' -%}
+      {%- if settings[name_key] == blank -%}{%- continue -%}{%- endif -%}
+      {%- assign size_key = key | append: 'size' -%}{%- assign feel_key = key | append: 'feel' -%}{%- assign dose_key = key | append: 'dose' -%}{%- assign water_key = key | append: 'water' -%}
+      {%- assign heat_key = key | append: 'heat' -%}{%- assign time_key = key | append: 'time' -%}{%- assign steps_key = key | append: 'steps' -%}
+      {%- assign grind_key = 'grind.size_' | append: settings[size_key] -%}
+      {%- capture value -%}{% render 'grind-value', i: i %}{%- endcapture -%}
+      {%- if started -%},{%- endif -%}{%- assign started = true -%}
+      { "id": {{ i }}, "name": {{ settings[name_key] | json }}, "value": {{ value | strip | json }}, "handle": {{ settings[name_key] | handle | json }}, "size": {{ settings[size_key] }}, "grind": {{ grind_key | t | json }}, "feel": {{ settings[feel_key] | json }}, "dose": {{ settings[dose_key] | default: 0 }}, "water": {{ settings[water_key] | default: 0 }}, "heat": {{ settings[heat_key] | json }}, "time": {{ settings[time_key] | json }}, "steps": {{ settings[steps_key] | newline_to_br | strip_newlines | split: '<br />' | json }} }
+    {%- endfor -%}
+  ],
+  "words": { "like": {{ 'grind.like' | t: feel: '[feel]' | json }}, "cups": {{ 'product.cups_left' | t: cups: '[cups]' | json }}, "added": {{ 'basket.added' | t | json }}, "wrong": {{ 'basket.wrong' | t | json }}, "good_in": {{ 'collection.good_in' | t: brewer: '[brewer]' | json }}, "bag": {{ 'monthly.bag' | t | json }}, "bags": {{ 'monthly.bags' | t: count: '[count]' | json }} },
+  "routes": { "add": {{ routes.cart_add_url | json }}, "change": {{ routes.cart_change_url | json }} }
+}
+</script>

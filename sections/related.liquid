@@ -1,0 +1,9 @@
+<section class="band shelf related" data-related data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&amp;product_id={{ product.id }}&amp;limit=4">
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <div class="band-head"><h2>{{ section.settings.heading }}</h2></div>
+    <div class="cards">{%- for item in recommendations.products -%}{% render 'coffee-card', product: item %}{%- endfor -%}</div>
+  {%- endif -%}
+</section>
+{% schema %}
+{ "name": "More coffees", "settings": [{ "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Others we would try next" }], "presets": [{ "name": "More coffees" }] }
+{% endschema %}

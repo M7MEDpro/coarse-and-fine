@@ -1,0 +1,9 @@
+{%- doc -%} Change how the coffee is ground, from anywhere in the shop {%- enddoc -%}
+<dialog id="brewer-dialog" class="sheet" aria-labelledby="brewer-dialog-title">
+  <form method="dialog">
+    <h2 id="brewer-dialog-title">{{ 'grind.question' | t }}</h2>
+    <div class="brewers" data-brewers>{% render 'brewer-choice', name: 'dialog-brewer' %}</div>
+    <p class="quiet">{{ 'grind.remembered' | t }}</p>
+    <button class="button">{{ 'grind.done' | t }}</button>
+  </form>
+</dialog>

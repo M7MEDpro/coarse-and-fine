@@ -1,0 +1,35 @@
+<header class="header" data-header>
+  <button class="round only-small" data-open="menu" aria-label="{{ 'header.menu' | t }}">{% render 'icon', name: 'menu' %}</button>
+  <a class="logo" href="{{ routes.root_url }}">
+    {%- if section.settings.logo -%}
+      {%- assign double = section.settings.logo_width | times: 2 -%}
+      {{ section.settings.logo | image_url: width: double | image_tag: loading: 'eager', width: section.settings.logo_width, alt: shop.name }}
+    {%- else -%}{% render 'grains' %}<span>{{ shop.name }}</span>{%- endif -%}
+  </a>
+  <nav class="links" aria-label="{{ 'header.main' | t }}">
+    {%- for link in section.settings.menu.links -%}<a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>{%- endfor -%}
+  </nav>
+  <div class="header-end">
+    <button class="mine" data-open="brewer-dialog"><span data-my-dot>{% render 'dot', size: 3 %}</span><span class="hide">{{ 'grind.change' | t }}</span><b data-my-brewer>{{ 'grind.label' | t }}</b></button>
+    <a class="round" href="{{ routes.search_url }}" aria-label="{{ 'header.search' | t }}">{% render 'icon', name: 'search' %}</a>
+    {% if shop.customer_accounts_enabled %}<a class="round not-small" href="{{ routes.account_url }}" aria-label="{{ 'header.account' | t }}">{% render 'icon', name: 'person' %}</a>{% endif %}
+    <a class="basket-link" href="{{ routes.cart_url }}" data-open="basket">{{ 'basket.title' | t }} <i data-count>{{ cart.item_count }}</i></a>
+  </div>
+</header>
+<dialog id="menu" class="drawer left" aria-label="{{ 'header.menu' | t }}">
+  <button class="round" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+  <nav>
+    {%- for link in section.settings.menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+    {% if shop.customer_accounts_enabled %}<a href="{{ routes.account_url }}">{{ 'header.account' | t }}</a>{% endif %}
+  </nav>
+</dialog>
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Leave empty to use the store name with the grains beside it." },
+    { "type": "range", "id": "logo_width", "label": "Logo width", "min": 60, "max": 240, "step": 10, "unit": "px", "default": 150 },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}

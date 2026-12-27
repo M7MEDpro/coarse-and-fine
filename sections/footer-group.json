@@ -1,0 +1,43 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "b0": {
+          "type": "menu",
+          "settings": {
+            "title": "Shop",
+            "menu": "footer"
+          }
+        },
+        "b1": {
+          "type": "menu",
+          "settings": {
+            "title": "Help",
+            "menu": "help"
+          }
+        },
+        "b2": {
+          "type": "newsletter",
+          "settings": {
+            "title": "New coffees by email",
+            "text": "One email when a new coffee comes in."
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ],
+      "settings": {
+        "text": "Coffee, ground for the way you make it."
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

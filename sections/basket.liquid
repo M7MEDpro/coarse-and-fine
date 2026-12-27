@@ -1,0 +1,14 @@
+<div class="basket" data-basket data-section="{{ section.id }}" data-items="{{ cart.item_count }}">
+  <div class="basket-head"><h2>{{ 'basket.title' | t }}</h2><button class="round" type="button" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button></div>
+  {%- if cart.item_count == 0 -%}
+    <div class="empty">{% render 'grains' %}<p>{{ 'basket.empty' | t }}</p><a class="button" href="{{ routes.all_products_collection_url }}">{{ 'basket.go_shop' | t }}</a></div>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post" class="basket-form">
+      {%- render 'basket-lines' -%}
+      <div class="basket-sum">{%- render 'basket-sum' -%}<a class="more" href="{{ routes.cart_url }}">{{ 'basket.open_page' | t }}</a></div>
+    </form>
+  {%- endif -%}
+</div>
+{% schema %}
+{ "name": "Basket drawer" }
+{% endschema %}

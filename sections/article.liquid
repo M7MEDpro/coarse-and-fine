@@ -1,0 +1,9 @@
+<article class="band reading">
+  <h1>{{ article.title }}</h1><p class="quiet">{{ article.published_at | time_tag: format: 'date' }}</p>
+  {% if article.image %}<div class="article-picture">{{ article.image | image_url: width: 1800 | image_tag: widths: '500, 900, 1400, 1800', sizes: '(min-width: 900px) 800px, 100vw' }}</div>{% endif %}
+  <div class="rte">{{ article.content }}</div>
+  <a class="more" href="{{ blog.url }}">{{ blog.title }}</a>
+</article>
+{% schema %}
+{ "name": "Article" }
+{% endschema %}

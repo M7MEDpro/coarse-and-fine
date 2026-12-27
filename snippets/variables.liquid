@@ -1,0 +1,17 @@
+{%- doc -%} Colours and type from the theme settings, as CSS variables {%- enddoc -%}
+{%- if settings.own_type -%}<link rel="preload" as="font" type="font/woff2" href="{{ 'gabarito.woff2' | asset_url }}" crossorigin>{%- endif -%}
+<style>
+  {% if settings.own_type %}
+    @font-face { font-family: Gabarito; src: url("{{ 'gabarito.woff2' | asset_url }}") format("woff2"); font-weight: 400 900; font-display: swap; }
+  {% else %}
+    {% assign strong = settings.type_body | font_modify: 'weight', 'bolder' %}
+    {{ settings.type_heading | font_face: font_display: 'swap' }}
+    {{ settings.type_body | font_face: font_display: 'swap' }}
+    {{ strong | font_face: font_display: 'swap' }}
+  {% endif %}
+  :root {
+    --page: {{ settings.page }}; --ink: {{ settings.ink }}; --go: {{ settings.button }}; --on-go: {{ settings.button_text }};
+    --head: {% if settings.own_type %}Gabarito, system-ui, sans-serif{% else %}{{ settings.type_heading.family }}, {{ settings.type_heading.fallback_families }}{% endif %};
+    --body: {% if settings.own_type %}Gabarito, system-ui, sans-serif{% else %}{{ settings.type_body.family }}, {{ settings.type_body.fallback_families }}{% endif %};
+  }
+</style>

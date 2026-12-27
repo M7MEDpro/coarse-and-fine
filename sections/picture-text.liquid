@@ -1,0 +1,27 @@
+<section class="band picture-text{% if section.settings.flip %} flip{% endif %}">
+  <div class="picture">
+    {%- if section.settings.image -%}{{ section.settings.image | image_url: width: 1800 | image_tag: loading: 'lazy', widths: '500, 800, 1100, 1500, 1800', sizes: '(min-width: 900px) 58vw, 100vw' }}
+    {%- else -%}{{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder' }}{%- endif -%}
+  </div>
+  <div class="words">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'heading' -%}<h2 {{ block.shopify_attributes }}>{{ block.settings.text }}</h2>
+        {%- when 'text' -%}<div class="rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+        {%- when 'link' -%}<a class="more" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>{{ block.settings.text }}</a>
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Picture and text",
+  "settings": [{ "type": "image_picker", "id": "image", "label": "Picture" }, { "type": "checkbox", "id": "flip", "label": "Picture on the right", "default": false }],
+  "blocks": [
+    { "type": "heading", "name": "Heading", "settings": [{ "type": "inline_richtext", "id": "text", "label": "Text", "default": "Heading" }] },
+    { "type": "text", "name": "Text", "settings": [{ "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tell people about your coffee.</p>" }] },
+    { "type": "link", "name": "Link", "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "Read more" }, { "type": "url", "id": "link", "label": "Goes to" }] }
+  ],
+  "presets": [{ "name": "Picture and text", "blocks": [{ "type": "heading" }, { "type": "text" }] }]
+}
+{% endschema %}

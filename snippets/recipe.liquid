@@ -1,0 +1,14 @@
+{%- doc -%} One cup, made well. The script fills it in when the brewer changes. {%- enddoc -%}
+{%- assign key = 'brewer_' | append: settings.first_brewer | append: '_' -%}
+{%- assign dose_key = key | append: 'dose' -%}{%- assign water_key = key | append: 'water' -%}{%- assign heat_key = key | append: 'heat' -%}{%- assign time_key = key | append: 'time' -%}{%- assign steps_key = key | append: 'steps' -%}
+{%- assign steps = settings[steps_key] | newline_to_br | strip_newlines | split: '<br />' -%}
+<div class="recipe" data-recipe>
+  <div class="recipe-cups"><span>{{ 'recipe.cups' | t }}</span>{% assign cups = 'recipe.cups' | t %}{% render 'stepper', name: 'cups', value: 1, label: cups %}</div>
+  <dl>
+    <div><dt>{{ 'recipe.coffee' | t }}</dt><dd><b data-dose>{{ settings[dose_key] }}</b> g</dd></div>
+    <div><dt>{{ 'recipe.water' | t }}</dt><dd><b data-water>{{ settings[water_key] }}</b> g</dd></div>
+    <div data-heat-row><dt>{{ 'recipe.heat' | t }}</dt><dd data-heat>{{ settings[heat_key] }}</dd></div>
+    <div data-time-row><dt>{{ 'recipe.time' | t }}</dt><dd data-time>{{ settings[time_key] }}</dd></div>
+  </dl>
+  <ol data-steps>{% for step in steps %}<li>{{ step }}</li>{% endfor %}</ol>
+</div>
