@@ -61,7 +61,9 @@ The tests open the theme in a browser and shop in it: the grind following you fr
 ## Good to know
 
 - The roastery is made up, and so are its coffees, farms and prices.
-- Built and tested on the pretend shop in `dev/`. Not yet tried on a live Shopify store.
+- Tried on a Shopify preview store with the eight coffees: the home, collection, product, search, blog, brewing, story, contact and not-found pages, the basket, changing the grind there, and the way to checkout. No order was paid for.
+- Subscription prices have only been tested on the pretend shop in `dev/`, because a real store needs a subscription app for them.
+- There is no country or language picker.
 - Checked in Chrome, on a desktop and at phone sizes. Not yet in Safari or on a real phone.
 - The words are in English. They are in `locales/`, ready to be translated, apart from the ones the owner writes in the editor.
 
