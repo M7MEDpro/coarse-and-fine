@@ -18,7 +18,7 @@ A Shopify theme for coffee roasters. It asks how you make your coffee before it 
 - A recipe for each brewer: dose, water, heat, time and steps, worked out for the number of cups.
 - Every page a store needs: products, collections with filters by brewer, search, basket, blog, contact, gift card, password and not found.
 - The owner changes all of it in the theme editor: the colours, the typeface, the photos, the words, and the seven brewers with their recipes.
-- Works without JavaScript, by keyboard, from 320 pixels wide, and calmly for people who ask for less motion.
+- You can still choose a grind and buy without JavaScript. Works by keyboard, from 320 pixels wide, and calmly for people who ask for less motion.
 
 ## Seeing it without a store
 
